@@ -3,396 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography - JaeSeong Kim</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Spectral', Georgia, 'Times New Roman', serif;
-            background: #ffffff;
-            color: #1a1a1a;
-            line-height: 1.7;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e0e0e0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 18px;
-            font-weight: 600;
-            color: #1a1a1a;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-        }
-
-        .logo:hover {
-            color: #0066cc;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 35px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: #4a4a4a;
-            text-decoration: none;
-            font-size: 15px;
-            transition: color 0.3s;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
-        .nav-links a:hover {
-            color: #0066cc;
-        }
-
-        .nav-links a.active {
-            color: #0066cc;
-            font-weight: 600;
-        }
-
-        /* Page Header */
-        .page-header {
-            padding: 140px 40px 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .page-header h1 {
-            font-size: 42px;
-            font-weight: 400;
-            margin-bottom: 12px;
-            color: #1a1a1a;
-            letter-spacing: -0.5px;
-        }
-
-        .page-header p {
-            font-size: 17px;
-            color: #666;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
-        /* Gallery Section */
-        .gallery-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 40px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            aspect-ratio: 3/2;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox-content {
-            max-width: 90%;
-            max-height: 90vh;
-            position: relative;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 4px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: white;
-            font-size: 40px;
-            cursor: pointer;
-            background: rgba(0, 0, 0, 0.5);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s;
-        }
-
-        .lightbox-close:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            color: white;
-            font-size: 40px;
-            cursor: pointer;
-            background: rgba(0, 0, 0, 0.5);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s;
-            user-select: none;
-        }
-
-        .lightbox-nav:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .lightbox-prev {
-            left: 20px;
-        }
-
-        .lightbox-next {
-            right: 20px;
-        }
-
-        /* Footer */
-        footer {
-            background: #f8f9fa;
-            padding: 40px;
-            text-align: center;
-            border-top: 1px solid #e8e8e8;
-            margin-top: 60px;
-        }
-
-        footer p {
-            color: #888;
-            font-size: 14px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
-        footer a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-                gap: 20px;
-            }
-
-            .page-header h1 {
-                font-size: 32px;
-            }
-
-            .nav-links {
-                gap: 15px;
-                font-size: 14px;
-            }
-
-            .lightbox-nav {
-                font-size: 30px;
-                width: 40px;
-                height: 40px;
-            }
-        }
-    </style>
+    <title>Photography · JaeSeong Kim</title>
+    <meta name="description" content="Photography by JaeSeong Kim.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-content">
-            <a href="index.html" class="logo">JaeSeong Kim</a>
+<body class="wide">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    </svg>
+
+    <nav class="site-nav" id="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">JaeSeong Kim</a>
             <div class="nav-links">
-                <a href="index.html#about">About</a>
                 <a href="index.html#news">News</a>
-                <a href="index.html#research">Research</a>
-                <a href="index.html#patent">Patent</a>
+                <a href="index.html#publications">Publications</a>
+                <a href="index.html#talks">Talks</a>
                 <a href="index.html#projects">Projects</a>
-                <a href="photography.html" class="active">Photography</a>
+                <a href="photography.html" class="active" aria-current="page">Photography</a>
             </div>
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <div class="page-header">
-        <h1>Photography</h1>
-        <p>A collection of moments captured through my lens</p>
-    </div>
+    <main>
+        <header class="page-header">
+            <h1>Photography</h1>
+            <p>A collection of moments captured through my lens.</p>
+        </header>
 
-    <!-- Gallery -->
-    <div class="gallery-container">
-        <div class="gallery-grid" id="gallery">
-            <!-- Photos will be loaded here automatically -->
+        <div class="gallery-wrap">
+            <div class="gallery" id="gallery"></div>
         </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lb-close" type="button" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <button class="lb-prev" type="button" aria-label="Previous photo"><svg class="icon"><use href="#i-left"/></svg></button>
+        <img id="lightbox-img" src="" alt="">
+        <button class="lb-next" type="button" aria-label="Next photo"><svg class="icon"><use href="#i-right"/></svg></button>
+        <div class="lb-count" id="lightbox-count"></div>
     </div>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-close" onclick="closeLightbox()">&times;</div>
-        <div class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#10094;</div>
-        <div class="lightbox-content">
-            <img id="lightbox-img" src="" alt="Photo">
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 JaeSeong Kim</span>
+            <span>Last updated October 2026</span>
         </div>
-        <div class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#10095;</div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <p>Updated October 2025. Website template adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron</a>.</p>
     </footer>
 
+    <script src="site.js"></script>
     <script>
-        // Configuration: Add your photo filenames here
-        const photos = [
-            '1.jpg',
-            '2.jpg',
-            '3.jpg',
-            '4.jpg',
-            '5.jpg',
-            '6.jpg',
-            '7.jpg',
-            '8.jpg',
-            '9.jpg',
-            '10.jpg',
-            // Add more photo filenames as needed
-        ];
+        // To add a photo: put the full-size image in images/photography/,
+        // a ~1000px-wide copy in images/photography/thumbs/, and list it here.
+        const photos = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg', '10.jpg'];
+        const fullDir = 'images/photography/';
+        const thumbDir = 'images/photography/thumbs/';
 
-        const photoFolder = 'images/photography/'; // Path to your photos folder
-        let currentImageIndex = 0;
+        const gallery = document.getElementById('gallery');
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCount = document.getElementById('lightbox-count');
+        let current = 0;
+        let lastFocus = null;
 
-        // Load gallery
-        function loadGallery() {
-            const gallery = document.getElementById('gallery');
-            
-            photos.forEach((photo, index) => {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                item.onclick = () => openLightbox(index);
-                
-                const img = document.createElement('img');
-                img.src = photoFolder + photo;
-                img.alt = `Photo ${index + 1}`;
-                img.loading = 'lazy';
-                
-                item.appendChild(img);
-                gallery.appendChild(item);
-            });
+        photos.forEach((photo, i) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'gallery-item';
+            item.setAttribute('aria-label', `Open photo ${i + 1}`);
+            item.addEventListener('click', () => open(i));
+
+            const img = document.createElement('img');
+            img.src = thumbDir + photo;
+            img.alt = `Photo ${i + 1}`;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+
+            item.appendChild(img);
+            gallery.appendChild(item);
+        });
+
+        function show(i) {
+            current = (i + photos.length) % photos.length;
+            lbImg.src = thumbDir + photos[current];      // show the thumbnail instantly...
+            const idx = current;
+            const full = new Image();                     // ...then swap in the full-size image
+            full.onload = () => { if (idx === current) lbImg.src = full.src; };
+            full.src = fullDir + photos[idx];
+            lbImg.alt = `Photo ${current + 1}`;
+            lbCount.textContent = `${current + 1} / ${photos.length}`;
         }
 
-        // Open lightbox
-        function openLightbox(index) {
-            currentImageIndex = index;
-            const lightbox = document.getElementById('lightbox');
-            const img = document.getElementById('lightbox-img');
-            img.src = photoFolder + photos[index];
-            lightbox.classList.add('active');
+        function open(i) {
+            lastFocus = document.activeElement;
+            show(i);
+            lightbox.classList.add('open');
             document.body.style.overflow = 'hidden';
+            lightbox.querySelector('.lb-close').focus();
         }
 
-        // Close lightbox
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
+        function close() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+            if (lastFocus) lastFocus.focus();
         }
 
-        // Change image in lightbox
-        function changeImage(direction) {
-            currentImageIndex += direction;
-            
-            if (currentImageIndex < 0) {
-                currentImageIndex = photos.length - 1;
-            } else if (currentImageIndex >= photos.length) {
-                currentImageIndex = 0;
-            }
-            
-            const img = document.getElementById('lightbox-img');
-            img.src = photoFolder + photos[currentImageIndex];
-        }
+        lightbox.querySelector('.lb-close').addEventListener('click', close);
+        lightbox.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+        lightbox.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
 
-        // Keyboard navigation
-        document.addEventListener('keydown', function(e) {
-            const lightbox = document.getElementById('lightbox');
-            if (lightbox.classList.contains('active')) {
-                if (e.key === 'ArrowLeft') changeImage(-1);
-                if (e.key === 'ArrowRight') changeImage(1);
-                if (e.key === 'Escape') closeLightbox();
-            }
+        document.addEventListener('keydown', e => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+            if (e.key === 'Escape') close();
         });
-
-        // Close lightbox when clicking outside image
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeLightbox();
-            }
-        });
-
-        // Initialize gallery on page load
-        window.onload = loadGallery;
     </script>
 </body>
 </html>
